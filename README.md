@@ -1,38 +1,74 @@
-# DIO - Trilha .NET - Fundamentos
-www.dio.me
+<div align="center">
 
-## Desafio de projeto
-Para este desafio, você precisará usar seus conhecimentos adquiridos no módulo de fundamentos, da trilha .NET da DIO.
+# Sistema de Estacionamento — DIO Trilha .NET Fundamentos
 
-## Contexto
-Você foi contratado para construir um sistema para um estacionamento, que será usado para gerenciar os veículos estacionados e realizar suas operações, como por exemplo adicionar um veículo, remover um veículo (e exibir o valor cobrado durante o período) e listar os veículos.
+Aplicação de console em C#/.NET para gerenciamento de veículos estacionados, cálculo de tarifas e listagem interativa.
 
-## Proposta
-Você precisará construir uma classe chamada "Estacionamento", conforme o diagrama abaixo:
+![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![DIO](https://img.shields.io/badge/DIO-Trilha_.NET-FF4B4B?style=for-the-badge)
+
+</div>
+
+## Sobre
+
+Projeto prático do módulo de Fundamentos da Trilha .NET da [Digital Innovation One (DIO)](https://www.dio.me/). Implementa a classe `Estacionamento` e um menu interativo no console para cadastrar veículos, calcular o valor total por permanência (`precoInicial + precoPorHora * horas`), remover placas e listar veículos ativos com validação de entrada.
+
+## Funcionalidades
+
+| Funcionalidade | Descrição |
+| :--- | :--- |
+| 🚗 Cadastrar veículo | Lê e normaliza a placa, bloqueando entradas vazias ou placas já estacionadas. |
+| 🧾 Remover veículo | Localiza a placa (case-insensitive), valida as horas estacionadas, calcula `precoInicial + precoPorHora * horas` e remove o veículo. |
+| 📋 Listar veículos | Exibe todos os veículos estacionados ou informa quando o pátio está vazio. |
+| 🛡️ Validação de entrada | Protege preços iniciais, preço por hora e horas contra valores negativos ou não numéricos. |
+
+## Diagrama de Classe
+
 ![Diagrama de classe estacionamento](diagrama_classe_estacionamento.png)
 
-A classe contém três variáveis, sendo:
+## Stack
 
-**precoInicial**: Tipo decimal. É o preço cobrado para deixar seu veículo estacionado.
+| Camada | Tecnologia |
+| :--- | :--- |
+| Linguagem | C# |
+| Runtime / SDK | .NET 8.0 (`net8.0`) |
+| Interface | Console CLI (UTF-8) |
 
-**precoPorHora**: Tipo decimal. É o preço por hora que o veículo permanecer estacionado.
+## Arquitetura
 
-**veiculos**: É uma lista de string, representando uma coleção de veículos estacionados. Contém apenas a placa do veículo.
+```text
+trilha-net-fundamentos-desafio/
+├── DesafioFundamentos/
+│   ├── Models/
+│   │   └── Estacionamento.cs      # Regra de negócio (adicionar, remover, listar)
+│   ├── DesafioFundamentos.csproj  # Configuração do projeto .NET 8.0
+│   └── Program.cs                 # Menu interativo e entrada de tarifas
+├── diagrama_classe_estacionamento.png
+└── README.md
+```
 
-A classe contém três métodos, sendo:
+## Como rodar localmente
 
-**AdicionarVeiculo**: Método responsável por receber uma placa digitada pelo usuário e guardar na variável **veiculos**.
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/WallCod/trilha-net-fundamentos-desafio.git
+   cd trilha-net-fundamentos-desafio
+   ```
+2. Compile e execute a aplicação:
+   ```bash
+   dotnet run --project DesafioFundamentos
+   ```
 
-**RemoverVeiculo**: Método responsável por verificar se um determinado veículo está estacionado, e caso positivo, irá pedir a quantidade de horas que ele permaneceu no estacionamento. Após isso, realiza o seguinte cálculo: **precoInicial** * **precoPorHora**, exibindo para o usuário.
+## Comandos úteis
 
-**ListarVeiculos**: Lista todos os veículos presentes atualmente no estacionamento. Caso não haja nenhum, exibir a mensagem "Não há veículos estacionados".
+| Comando | O que faz |
+| :--- | :--- |
+| `dotnet build DesafioFundamentos` | Compila o projeto e valida erros/warnings. |
+| `dotnet run --project DesafioFundamentos` | Compila e inicia o menu interativo do estacionamento. |
 
-Por último, deverá ser feito um menu interativo com as seguintes ações implementadas:
-1. Cadastrar veículo
-2. Remover veículo
-3. Listar veículos
-4. Encerrar
+---
 
-
-## Solução
-O código está pela metade, e você deverá dar continuidade obedecendo as regras descritas acima, para que no final, tenhamos um programa funcional. Procure pela palavra comentada "TODO" no código, em seguida, implemente conforme as regras acima.
+<div align="center">
+  Desenvolvido por <strong>Wallax Figueiredo (WallCod)</strong> · Desafio DIO Trilha .NET Fundamentos
+</div>

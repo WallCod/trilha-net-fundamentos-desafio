@@ -8,21 +8,29 @@ decimal precoPorHora = 0;
 
 Console.WriteLine("Seja bem vindo ao sistema de estacionamento!\n" +
                   "Digite o preço inicial:");
-precoInicial = Convert.ToDecimal(Console.ReadLine());
+while (!decimal.TryParse(Console.ReadLine(), out precoInicial) || precoInicial < 0)
+{
+    Console.WriteLine("Preço inicial inválido. Digite um valor numérico maior ou igual a zero:");
+}
 
 Console.WriteLine("Agora digite o preço por hora:");
-precoPorHora = Convert.ToDecimal(Console.ReadLine());
+while (!decimal.TryParse(Console.ReadLine(), out precoPorHora) || precoPorHora < 0)
+{
+    Console.WriteLine("Preço por hora inválido. Digite um valor numérico maior ou igual a zero:");
+}
 
 // Instancia a classe Estacionamento, já com os valores obtidos anteriormente
 Estacionamento es = new Estacionamento(precoInicial, precoPorHora);
 
-string opcao = string.Empty;
 bool exibirMenu = true;
 
 // Realiza o loop do menu
 while (exibirMenu)
 {
-    Console.Clear();
+    if (!Console.IsOutputRedirected)
+    {
+        Console.Clear();
+    }
     Console.WriteLine("Digite a sua opção:");
     Console.WriteLine("1 - Cadastrar veículo");
     Console.WriteLine("2 - Remover veículo");
